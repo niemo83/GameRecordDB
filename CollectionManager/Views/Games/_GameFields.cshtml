@@ -1,0 +1,31 @@
+@model GameFormViewModel
+@using Microsoft.AspNetCore.Mvc.Rendering
+<div class="form-grid">
+    <div class="form-field full">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" placeholder="e.g. The Legend of Zelda" autofocus />
+        <span asp-validation-for="Name"></span>
+    </div>
+    <div class="form-field">
+        <label asp-for="ConsoleSystemId" class="form-label"></label>
+        <select asp-for="ConsoleSystemId" class="form-select" asp-items="@(new SelectList(ViewBag.Consoles, "Id", "Name"))">
+            <option value="">Choose a console</option>
+        </select>
+        <span asp-validation-for="ConsoleSystemId"></span>
+    </div>
+    <div class="form-field">
+        <label asp-for="Year" class="form-label"></label>
+        <input asp-for="Year" class="form-control" placeholder="1991" />
+        <span asp-validation-for="Year"></span>
+    </div>
+    <div class="form-field">
+        <label asp-for="Genre" class="form-label"></label>
+        <input asp-for="Genre" class="form-control" placeholder="Platformer, RPG…" />
+        <span asp-validation-for="Genre"></span>
+    </div>
+    <div class="form-field">
+        <label asp-for="Publisher" class="form-label"></label>
+        <input asp-for="Publisher" class="form-control" placeholder="Nintendo" />
+        <span asp-validation-for="Publisher"></span>
+    </div>
+</div>

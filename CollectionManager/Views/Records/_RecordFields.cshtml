@@ -1,0 +1,35 @@
+@model RecordFormViewModel
+<div class="form-grid">
+    <div class="form-field">
+        <label asp-for="Artist" class="form-label"></label>
+        <input asp-for="Artist" class="form-control" placeholder="e.g. Fleetwood Mac" autofocus />
+        <span asp-validation-for="Artist"></span>
+    </div>
+    <div class="form-field">
+        <label asp-for="Album" class="form-label"></label>
+        <input asp-for="Album" class="form-control" placeholder="e.g. Rumours" />
+        <span asp-validation-for="Album"></span>
+    </div>
+    <div class="form-field">
+        <label asp-for="Genre" class="form-label"></label>
+        <input asp-for="Genre" class="form-control" placeholder="Rock, jazz, soul…" />
+        <span asp-validation-for="Genre"></span>
+    </div>
+    <div class="form-field">
+        <label asp-for="Year" class="form-label"></label>
+        <input asp-for="Year" class="form-control" placeholder="1977" />
+        <span asp-validation-for="Year"></span>
+    </div>
+    <div class="form-field full">
+        <label asp-for="ArtistNotes" class="form-label"></label>
+        <textarea asp-for="ArtistNotes" class="form-control" placeholder="What was happening with the band around this album?"></textarea>
+        <span asp-validation-for="ArtistNotes"></span>
+        <small class="field-hint">This note appears on the album info screen.</small>
+    </div>
+    <div class="form-field full">
+        <label asp-for="ImageUrl" class="form-label"></label>
+        <input asp-for="ImageUrl" class="form-control" placeholder="https://example.com/album-cover.jpg" />
+        <span asp-validation-for="ImageUrl"></span>
+        <small class="field-hint">Use a direct image link. The image is referenced by URL, not uploaded.</small>
+    </div>
+</div>

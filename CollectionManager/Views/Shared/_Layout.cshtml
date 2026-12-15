@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] · Side A / Side B</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <a class="brand" asp-controller="Games" asp-action="Index">
+                <span class="brand-mark">S</span>
+                <span>Side A <span class="brand-slash">/</span> Side B<small>YOUR PERSONAL ARCHIVE</small></span>
+            </a>
+            <div class="sidebar-label">COLLECTION</div>
+            <nav class="side-nav" aria-label="Main navigation">
+                <a class="side-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Games" ? "active" : "")"
+                   asp-controller="Games" asp-action="Index">
+                    <span class="nav-icon">▦</span><span>Video games</span>
+                </a>
+                <a class="side-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Records" ? "active" : "")"
+                   asp-controller="Records" asp-action="Index">
+                    <span class="nav-icon">◉</span><span>Vinyl records</span>
+                </a>
+            </nav>
+            <div class="sidebar-note">
+                <span class="note-dot"></span>
+                <div><strong>Made for keepers</strong><small>Every favorite, in one place.</small></div>
+            </div>
+        </aside>
+        <main class="main-content">
+            <header class="topbar">
+                <span class="topbar-kicker">THE PERSONAL COLLECTION</span>
+                <span class="topbar-status"><span class="status-dot"></span> LOCAL LIBRARY</span>
+            </header>
+            <div class="page-content">
+                @if (TempData["Notice"] is string notice)
+                {
+                    <div class="alert alert-success notice" role="status">@notice</div>
+                }
+                @RenderBody()
+            </div>
+            <footer class="footer-note">A little home for the things you love.</footer>
+        </main>
+    </div>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

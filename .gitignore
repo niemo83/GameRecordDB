@@ -1,0 +1,21 @@
+# Build output
+**/bin/
+**/obj/
+**/TestResults/
+
+# IDE and user-specific files
+.vs/
+.idea/
+*.user
+*.suo
+
+# Local settings and secrets
+.env
+.env.*
+!.env.example
+**/secrets.json
+
+# Publish and deployment output (may contain environment-specific settings)
+**/publish/
+/CollectionManager-deploy-staging/
+/CollectionManager-releases/

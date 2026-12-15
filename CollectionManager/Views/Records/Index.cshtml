@@ -1,0 +1,59 @@
+@model RecordsIndexViewModel
+@{
+    ViewData["Title"] = "Vinyl records";
+}
+<div class="page-heading">
+    <div>
+        <div class="eyebrow">The soundtrack to your life</div>
+        <h1>Vinyl records</h1>
+        <p class="page-subtitle">Keep the albums, stories, and artwork you love close at hand.</p>
+    </div>
+    <a class="primary-button" asp-action="Create"><span>＋</span> Add a record</a>
+</div>
+<div class="collection-summary">
+    <div><span class="summary-label">On your shelves</span><span class="summary-count">@Model.Records.Count <small style="font-size:12px;font-weight:600;color:#82877d">records</small></span></div>
+    <div class="summary-label">Your listening archive</div>
+</div>
+@if (Model.Records.Count == 0)
+{
+    <div class="empty-state">
+        <div class="empty-icon">◉</div>
+        <h2>Your record shelf is waiting</h2>
+        <p>Add an album and save its story, genre, year, and cover artwork.</p>
+        <a class="primary-button" asp-action="Create">Add a record</a>
+    </div>
+}
+else
+{
+    <div class="record-grid">
+        @foreach (var record in Model.Records)
+        {
+            <article class="record-card">
+                <div class="record-cover">
+                    @if (!string.IsNullOrWhiteSpace(record.ImageUrl))
+                    {
+                        <img src="@record.ImageUrl" alt="Cover art for @record.Album" loading="lazy" />
+                    }
+                    else
+                    {
+                        <span>◉</span>
+                    }
+                </div>
+                <div class="record-card-body">
+                    <h2 title="@record.Album">@record.Album</h2>
+                    <p class="record-artist">@record.Artist</p>
+                    <div class="record-meta"><span>@(record.Year?.ToString() ?? "Year unknown")</span><span>·</span><span>@(string.IsNullOrWhiteSpace(record.Genre) ? "Genre unknown" : record.Genre)</span></div>
+                    <div class="record-actions">
+                        <a class="text-link" asp-action="Details" asp-route-id="@record.Id">Album info →</a>
+                        <div class="table-actions">
+                            <a class="text-link" asp-action="Edit" asp-route-id="@record.Id">Edit</a>
+                            <form asp-action="Delete" asp-route-id="@record.Id" method="post" data-confirm-message="Remove @record.Album by @record.Artist from your collection?">
+                                <button class="danger-button" type="submit">Remove</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        }
+    </div>
+}

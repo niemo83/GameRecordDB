@@ -1,0 +1,12 @@
+@model RecordFormViewModel
+@{
+    ViewData["Title"] = "Add a record";
+}
+<a class="form-back" asp-action="Index">← Back to records</a>
+<div class="page-heading"><div><div class="eyebrow">Add to the collection</div><h1>Add a record</h1><p class="page-subtitle">Save the album details and a little context behind the music.</p></div></div>
+<form asp-action="Create" method="post" class="form-panel">
+    <div asp-validation-summary="ModelOnly"></div>
+    <partial name="_RecordFields" model="Model" />
+    <div class="form-actions"><a class="secondary-button" asp-action="Index">Cancel</a><button class="primary-button" type="submit">Save record</button></div>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

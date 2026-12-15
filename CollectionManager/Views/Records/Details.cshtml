@@ -1,0 +1,25 @@
+@model AlbumRecord
+@{
+    ViewData["Title"] = Model.Album;
+}
+<a class="form-back" asp-action="Index">← Back to records</a>
+<div class="page-heading"><div><div class="eyebrow">Album notes</div><h1>Inside the sleeve</h1><p class="page-subtitle">A closer look at an album in your collection.</p></div><a class="secondary-button" asp-action="Edit" asp-route-id="@Model.Id">Edit record</a></div>
+<section class="detail-panel">
+    <div class="detail-layout">
+        @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
+        {
+            <img class="detail-image" src="@Model.ImageUrl" alt="Cover art for @Model.Album" />
+        }
+        else
+        {
+            <div class="detail-image detail-placeholder">◉</div>
+        }
+        <div class="detail-copy">
+            <h2>@Model.Album</h2>
+            <h3>@Model.Artist</h3>
+            <div class="detail-meta">@(string.IsNullOrWhiteSpace(Model.Genre) ? "Genre not set" : Model.Genre) <span>·</span> @(Model.Year?.ToString() ?? "Year not set")</div>
+            <div class="eyebrow">Artist &amp; album story</div>
+            <p class="detail-notes">@(string.IsNullOrWhiteSpace(Model.ArtistNotes) ? "No notes have been added for this album yet." : Model.ArtistNotes)</p>
+        </div>
+    </div>
+</section>

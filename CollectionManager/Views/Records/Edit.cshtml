@@ -1,0 +1,13 @@
+@model RecordFormViewModel
+@{
+    ViewData["Title"] = "Edit record";
+}
+<a class="form-back" asp-action="Index">← Back to records</a>
+<div class="page-heading"><div><div class="eyebrow">Update the details</div><h1>Edit record</h1><p class="page-subtitle">Keep your album information up to date.</p></div></div>
+<form asp-action="Edit" asp-route-id="@Model.Id" method="post" class="form-panel">
+    <input asp-for="Id" type="hidden" />
+    <div asp-validation-summary="ModelOnly"></div>
+    <partial name="_RecordFields" model="Model" />
+    <div class="form-actions"><a class="secondary-button" asp-action="Index">Cancel</a><button class="primary-button" type="submit">Save changes</button></div>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

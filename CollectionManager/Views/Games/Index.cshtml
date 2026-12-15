@@ -1,0 +1,66 @@
+@model GamesIndexViewModel
+@{
+    ViewData["Title"] = "Video games";
+    var selectedConsole = Model.Consoles.FirstOrDefault(console => console.Id == Model.SelectedConsoleId);
+}
+
+<div class="page-heading">
+    <div>
+        <div class="eyebrow">Pixel memories, neatly filed</div>
+        <h1>Video games</h1>
+        <p class="page-subtitle">A home for the games you grew up with — and the ones you still play.</p>
+    </div>
+    <a class="primary-button" asp-action="Create" asp-route-consoleId="@Model.SelectedConsoleId"><span>＋</span> Add a game</a>
+</div>
+
+<div class="collection-summary">
+    <div><span class="summary-label">In your collection</span><span class="summary-count">@Model.Games.Count <small style="font-size:12px;font-weight:600;color:#82877d">games</small></span></div>
+    <div class="summary-label">@(selectedConsole?.Name ?? "All consoles")</div>
+</div>
+
+<nav class="console-chips" aria-label="Filter games by console">
+    <a class="console-chip @(Model.SelectedConsoleId is null ? "active" : "")" asp-action="Index">All games</a>
+    @foreach (var console in Model.Consoles)
+    {
+        <a class="console-chip @(Model.SelectedConsoleId == console.Id ? "active" : "")"
+           asp-action="Index" asp-route-consoleId="@console.Id">@console.Name</a>
+    }
+</nav>
+
+@if (Model.Games.Count == 0)
+{
+    <div class="empty-state">
+        <div class="empty-icon">▦</div>
+        <h2>This shelf is still empty</h2>
+        <p>Add your first game and start building your collection.</p>
+        <a class="primary-button" asp-action="Create" asp-route-consoleId="@Model.SelectedConsoleId">Add a game</a>
+    </div>
+}
+else
+{
+    <div class="table-wrap">
+        <table class="collection-table">
+            <thead><tr><th>Game</th><th>Console</th><th>Year</th><th>Genre</th><th>Publisher</th><th>Actions</th></tr></thead>
+            <tbody>
+            @foreach (var game in Model.Games)
+            {
+                <tr>
+                    <td><strong>@game.Name</strong></td>
+                    <td><span class="console-badge">@game.ConsoleSystem?.Name</span></td>
+                    <td>@(game.Year?.ToString() ?? "—")</td>
+                    <td>@(string.IsNullOrWhiteSpace(game.Genre) ? "—" : game.Genre)</td>
+                    <td>@(string.IsNullOrWhiteSpace(game.Publisher) ? "—" : game.Publisher)</td>
+                    <td>
+                        <div class="table-actions">
+                            <a class="text-link" asp-action="Edit" asp-route-id="@game.Id">Edit</a>
+                            <form asp-action="Delete" asp-route-id="@game.Id" asp-route-consoleId="@Model.SelectedConsoleId" method="post" data-confirm-message="Remove @game.Name from your collection?">
+                                <button class="danger-button" type="submit">Remove</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}
